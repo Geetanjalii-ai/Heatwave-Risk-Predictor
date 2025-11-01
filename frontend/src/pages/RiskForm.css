@@ -1,0 +1,149 @@
+.form-container {
+  padding: 3rem 1rem;
+}
+
+.form-wrapper {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.form-card {
+  background: white;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-2xl);
+  padding: 2rem;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-title {
+  font-size: 2.25rem;
+  font-weight: bold;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+  color: var(--gray-600);
+}
+
+.risk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  background: white;
+  transition: all var(--transition-base);
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--red-500);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.form-input.error {
+  border-color: var(--red-500);
+}
+
+.error-message {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--red-600);
+}
+
+.form-submit {
+  padding-top: 1rem;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  color: white;
+  font-weight: bold;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to right, var(--red-600), var(--orange-600));
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-base);
+}
+
+.submit-button:hover:not(:disabled) {
+  box-shadow: var(--shadow-xl);
+  transform: scale(1.05);
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submit-button.loading {
+  background: var(--gray-400);
+}
+
+.submit-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.info-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--blue-50);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.info-icon {
+  flex-shrink: 0;
+  color: var(--blue-600);
+}
+
+.info-text {
+  font-size: 0.875rem;
+  color: var(--blue-700);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .form-container {
+    padding: 2rem 1rem;
+  }
+  
+  .form-card {
+    padding: 1.5rem;
+  }
+  
+  .form-title {
+    font-size: 1.75rem;
+  }
+}
