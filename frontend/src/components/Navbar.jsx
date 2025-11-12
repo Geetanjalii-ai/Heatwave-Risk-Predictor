@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 
@@ -36,12 +36,6 @@ function Navbar() {
             >
               Risk Form
             </Link>
-            <Link 
-              to="/about" 
-              className={`nav-link ${isActive('/about') ? 'active' : ''}`}
-            >
-              About
-            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -78,13 +72,6 @@ function Navbar() {
               onClick={() => setIsOpen(false)}
             >
               Risk Form
-            </Link>
-            <Link
-              to="/about"
-              className={`nav-link ${isActive('/about') ? 'active' : ''}`}
-              onClick={() => setIsOpen(false)}
-            >
-              About
             </Link>
           </div>
         )}

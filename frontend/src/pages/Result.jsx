@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './Result.css';
 
@@ -17,34 +17,48 @@ function Result() {
     return null;
   }
 
+  // 🔧 FIX: Get risk level from prediction
   const getRiskLevel = () => {
-    const riskScore = prediction.risk_score || 0;
+    const riskLevelCode = prediction.risk_level_code; // 0, 1, or 2
     
-    if (riskScore >= 0.7) {
-      return {
-        level: 'High Risk',
-        color: 'red',
-        icon: '⚠️',
-        description: 'Immediate precautions recommended'
-      };
-    } else if (riskScore >= 0.4) {
-      return {
-        level: 'Moderate Risk',
-        color: 'orange',
-        icon: '⚡',
-        description: 'Take preventive measures'
-      };
-    } else {
+    // Map code to risk info
+    if (riskLevelCode === 0) {
       return {
         level: 'Low Risk',
         color: 'green',
         icon: '✓',
         description: 'Continue normal activities with basic precautions'
       };
+    } else if (riskLevelCode === 1) {
+      return {
+        level: 'Medium Risk',
+        color: 'orange',
+        icon: '⚡',
+        description: 'Take preventive measures'
+      };
+    } else {
+      return {
+        level: 'High Risk',
+        color: 'red',
+        icon: '⚠️',
+        description: 'Immediate precautions recommended'
+      };
     }
   };
 
   const riskInfo = getRiskLevel();
+
+  // 🔧 FIX: Use the CORRECT risk_score from backend
+  // Backend sends risk_score = confidence in predicted class
+  const displayRiskScore = prediction.risk_score || 0;
+
+  // Debug log (you can remove this later)
+  console.log('🔍 Debug Result Page:');
+  console.log('Prediction object:', prediction);
+  console.log('Risk Level:', prediction.risk_level);
+  console.log('Risk Level Code:', prediction.risk_level_code);
+  console.log('Risk Score (should match level):', displayRiskScore);
+  console.log('Probabilities:', prediction.probabilities);
 
   return (
     <div className="result-container">
@@ -61,17 +75,33 @@ function Result() {
           <h2 className={`risk-level risk-level-${riskInfo.color}`}>{riskInfo.level}</h2>
           <p className="risk-description">{riskInfo.description}</p>
           
-          {/* Risk Score Bar */}
+          {/* Risk Score Bar - FIXED */}
           <div className="risk-score-container">
             <div className="risk-score-header">
-              <span>Risk Score</span>
-              <span className="risk-score-value">{(prediction.risk_score * 100).toFixed(0)}%</span>
+              <span>Confidence Level</span>
+              <span className="risk-score-value">{(displayRiskScore * 100).toFixed(1)}%</span>
             </div>
             <div className="risk-score-bar">
               <div 
                 className={`risk-score-fill risk-fill-${riskInfo.color}`}
-                style={{ width: `${(prediction.risk_score * 100).toFixed(0)}%` }}
+                style={{ width: `${(displayRiskScore * 100).toFixed(1)}%` }}
               ></div>
+            </div>
+            
+            {/* Show all probabilities for transparency */}
+            <div className="probability-breakdown">
+              <div className="prob-item">
+                <span className="prob-label">Low Risk:</span>
+                <span className="prob-value">{(prediction.probabilities.low * 100).toFixed(1)}%</span>
+              </div>
+              <div className="prob-item">
+                <span className="prob-label">Medium Risk:</span>
+                <span className="prob-value">{(prediction.probabilities.medium * 100).toFixed(1)}%</span>
+              </div>
+              <div className="prob-item">
+                <span className="prob-label">High Risk:</span>
+                <span className="prob-value">{(prediction.probabilities.high * 100).toFixed(1)}%</span>
+              </div>
             </div>
           </div>
         </div>

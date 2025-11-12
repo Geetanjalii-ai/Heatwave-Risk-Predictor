@@ -116,6 +116,36 @@
   background: linear-gradient(to right, var(--green-500), var(--green-600));
 }
 
+/* Probability breakdown */
+.probability-breakdown {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--gray-50);
+  border-radius: var(--radius-lg);
+}
+
+.prob-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.prob-item:last-child {
+  border-bottom: none;
+}
+
+.prob-label {
+  color: var(--gray-600);
+  font-size: 0.875rem;
+}
+
+.prob-value {
+  font-weight: 600;
+  color: var(--gray-800);
+  font-size: 0.875rem;
+}
+
 /* Info Grid */
 .info-grid {
   display: grid;
